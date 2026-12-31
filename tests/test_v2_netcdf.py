@@ -8,7 +8,13 @@ templates = pytest.importorskip(
 if not hasattr(templates, "NetCDFModel"):
     pytest.skip("needs a Herbie with support for NetCDF", allow_module_level=True)
 
+from herbie.v2 import Herbie
+
 from herbie_plugin_tutorial.v2_netcdf import PLUGIN_DEMO_V2_NETCDF
+
+
+def test_herbie_knows_the_model():
+    assert Herbie.PLUGIN_DEMO_V2_NETCDF is PLUGIN_DEMO_V2_NETCDF
 
 
 def test_netcdf():

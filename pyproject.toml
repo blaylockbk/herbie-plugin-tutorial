@@ -12,8 +12,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# LocalSource is not in 2026.12.0, the first version with herbie.v2.
-v2 = ["herbie-data[v2]>2026.12.0"]
+v2 = [
+    # LocalSource and NetCDFModel are not in 2026.12.0, the first version with v2.
+    "herbie-data[v2]>2026.12.0",
+    # Only to open NetCDF files. h5py has no wheel for Python 3.15 yet.
+    "herbie-data[netcdf]>2026.12.0; python_version < '3.15'",
+]
 
 # Models for `from herbie import Herbie`
 [project.entry-points."herbie.plugins"]  # EDIT ME
@@ -26,8 +30,7 @@ hrrr_analysis = "herbie_plugin_tutorial.v1:hrrr_analysis"
 PLUGIN_DEMO_V2 = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2"
 PLUGIN_DEMO_V2_LOCAL = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2_LOCAL"
 PLUGIN_DEMO_V2_HRRR = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2_HRRR"
-# Remove the "#" once your version of Herbie supports NetCDF, and install again.
-# PLUGIN_DEMO_V2_NETCDF = "herbie_plugin_tutorial.v2_netcdf:PLUGIN_DEMO_V2_NETCDF"
+PLUGIN_DEMO_V2_NETCDF = "herbie_plugin_tutorial.v2_netcdf:PLUGIN_DEMO_V2_NETCDF"
 
 [build-system]
 requires = ["hatchling"]

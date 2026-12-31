@@ -26,7 +26,7 @@ Herbie has two APIs, and a plugin can have models for one or both of them.
 | **v2** | [`PLUGIN_DEMO_V2`](src/herbie_plugin_tutorial/v2.py) | Files on two servers; options with checks and aliases | pretend |
 | `from herbie.v2 import Herbie` | [`PLUGIN_DEMO_V2_LOCAL`](src/herbie_plugin_tutorial/v2.py) | Files on your computer, and on a server if they are missing | your own |
 | | [`PLUGIN_DEMO_V2_HRRR`](src/herbie_plugin_tutorial/v2.py) | A changed copy of a model that Herbie has | real |
-| | [`PLUGIN_DEMO_V2_NETCDF`](src/herbie_plugin_tutorial/v2_netcdf.py) | NetCDF files; [not ready yet](#netcdf-files) | pretend |
+| | [`PLUGIN_DEMO_V2_NETCDF`](src/herbie_plugin_tutorial/v2_netcdf.py) | NetCDF files in a cloud bucket | pretend |
 
 The files of the pretend models do not exist. Herbie knows the models, their options and where their files should be, but tells you that it did not find any.
 
@@ -134,7 +134,15 @@ Herbie reads the file where it is, and never changes it or writes next to it. It
 
 ### NetCDF files
 
-Support for NetCDF is being developed in the branch [`netcdf-support`](https://github.com/blaylockbk/Herbie/tree/netcdf-support) of Herbie, and may still change. [`v2_netcdf.py`](src/herbie_plugin_tutorial/v2_netcdf.py) has an example, but Herbie does not load it yet. Once your version of Herbie has `NetCDFModel`, remove the `#` before `PLUGIN_DEMO_V2_NETCDF` in `pyproject.toml`, and install the plugin again.
+`PLUGIN_DEMO_V2_NETCDF` is for models with NetCDF files in a public Amazon S3 bucket, with one variable in each file. Herbie lists the bucket, and makes the inventory from the names of the files. There is no such bucket here, so nothing is found:
+
+```python
+>>> H = Herbie.PLUGIN_DEMO_V2_NETCDF("2026-01-01", step=6)
+>>> H.inventory()
+DataNotFoundError: ...
+```
+
+With real files, `H.xarray(":temperature:")` opens a variable. Read more about [NetCDF models](https://herbie.readthedocs.io/en/latest/v2/netcdf.html).
 
 ## How it works
 

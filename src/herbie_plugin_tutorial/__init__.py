@@ -8,8 +8,7 @@ The model templates are in these modules:
 ``v2``
     For ``from herbie.v2 import Herbie``.
 ``v2_netcdf``
-    For ``herbie.v2``, with NetCDF files. This needs a version of Herbie that is not
-    released yet.
+    For ``herbie.v2``, with NetCDF files.
 
 Herbie finds them through the entry points in ``pyproject.toml``. Nothing is imported
 here, so that the templates for v1 also work for people who did not install v2.

@@ -1,11 +1,10 @@
 """
 Model templates for Herbie v2 with NetCDF files.
 
-Support for NetCDF is being developed in the branch ``netcdf-support`` of Herbie, and may
-still change. This template therefore is not registered yet; see ``pyproject.toml``.
+``NetCDFModel`` is for files in a public Amazon S3 bucket that have one variable each.
+Herbie lists the bucket, and the names of the files become the inventory.
 
-It is for files in a public Amazon S3 bucket that have one variable each. Herbie lists the
-bucket, and the names of the files become the inventory.
+Opening such files needs ``herbie-data[netcdf]``.
 """
 
 from __future__ import annotations
