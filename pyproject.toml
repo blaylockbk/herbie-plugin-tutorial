@@ -1,20 +1,37 @@
 [project]
-name = "herbie-plugin-tutorial"  #EDIT ME
-version = "0.1.0"  # EDIT ME
+name = "herbie-plugin-tutorial"  # EDIT ME
+version = "0.2.0"  # EDIT ME
 description = "A demonstration of a Herbie plugin to use custom model templates."  # EDIT ME
 readme = "README.md"
 authors = [
     { name = "Brian Blaylock", email = "blaylockbk@gmail.com" }  # EDIT ME
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "herbie-data>=2025.3.1",
 ]
 
-[project.entry-points."herbie.plugins"]
-hrrr_analysis = "herbie_plugin_tutorial:hrrr_analysis" # EDIT ME
-bmw = "herbie_plugin_tutorial:bmw" # EDIT ME
+[project.optional-dependencies]
+# LocalSource is not in 2026.12.0, the first version with herbie.v2.
+v2 = ["herbie-data[v2]>2026.12.0"]
+
+# Models for `from herbie import Herbie`
+[project.entry-points."herbie.plugins"]  # EDIT ME
+plugin_demo_v1 = "herbie_plugin_tutorial.v1:plugin_demo_v1"
+bmw = "herbie_plugin_tutorial.v1:bmw"
+hrrr_analysis = "herbie_plugin_tutorial.v1:hrrr_analysis"
+
+# Models for `from herbie.v2 import Herbie`
+[project.entry-points."herbie.v2.models"]  # EDIT ME
+PLUGIN_DEMO_V2 = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2"
+PLUGIN_DEMO_V2_LOCAL = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2_LOCAL"
+PLUGIN_DEMO_V2_HRRR = "herbie_plugin_tutorial.v2:PLUGIN_DEMO_V2_HRRR"
+# Remove the "#" once your version of Herbie supports NetCDF, and install again.
+# PLUGIN_DEMO_V2_NETCDF = "herbie_plugin_tutorial.v2_netcdf:PLUGIN_DEMO_V2_NETCDF"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]
